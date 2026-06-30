@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Engineering Roadmap 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D0F14;
+  --bg2: #13161E;
+  --bg3: #1A1E2A;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(0,229,195,0.3);
+  --teal: #00E5C3;
+  --teal-dim: rgba(0,229,195,0.12);
+  --teal-glow: rgba(0,229,195,0.25);
+  --text: #E8EAF0;
+  --text-2: #8B90A0;
+  --text-3: #555A6B;
+  --purple: #7B6EF6;
+  --purple-bg: rgba(123,110,246,0.1);
+  --teal-c: #00CDB4;
+  --teal-bg: rgba(0,205,180,0.1);
+  --coral: #F0784A;
+  --coral-bg: rgba(240,120,74,0.1);
+  --amber: #E8A020;
+  --amber-bg: rgba(232,160,32,0.1);
+  --gray-c: #5A6070;
+  --gray-bg: rgba(90,96,112,0.15);
+  --radius: 10px;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(13,15,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-brand .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+/* ── SEARCH ── */
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 10px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+#search {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 6px 12px 6px 32px;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.15s, width 0.2s;
+}
+#search:focus { border-color: var(--teal); width: 240px; }
+#search::placeholder { color: var(--text-3); }
+
+/* ── HERO ── */
+.hero {
+  padding: 130px 2rem 80px;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding: 5px 12px;
+  border: 1px solid rgba(0,229,195,0.2);
+  border-radius: 20px;
+  background: var(--teal-dim);
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--teal); }
+.hero p {
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin: 0 auto 36px;
+}
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.stat {
+  text-align: center;
+}
+.stat-n {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat-l {
+  font-size: 12px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+}
+
+/* ── LAYOUT ── */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 100px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0 48px;
+  align-items: start;
+}
+
+/* ── STICKY NAV ── */
+.layer-nav {
+  position: sticky;
+  top: 80px;
+  padding: 24px 0;
+}
+.layer-nav-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 16px;
+}
+.layer-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: var(--text-3);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+.layer-nav-item:hover, .layer-nav-item.active { color: var(--text); }
+.layer-nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid currentColor;
+  transition: background 0.15s;
+}
+.layer-nav-item.active .layer-nav-dot,
+.layer-nav-item:hover .layer-nav-dot {
+  background: currentColor;
+}
+
+/* ── MAIN CONTENT ── */
+.content { padding-top: 0; }
+
+/* ── LAYER SECTION ── */
+.layer-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 80px;
+}
+.layer-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.layer-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.layer-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.layer-subtitle {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+/* ── SKILL CARDS ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.skill-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.skill-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+.skill-card.expanded { border-color: var(--border-hover); }
+
+.skill-card-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.skill-card-left { flex: 1; }
+.skill-card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.skill-card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.skill-card-desc {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.expand-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg3);
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.2s;
+  color: var(--text-2);
+}
+.skill-card.expanded .expand-icon { transform: rotate(45deg); background: var(--teal-dim); color: var(--teal); }
+
+.skill-card-body {
+  display: none;
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border);
+}
+.skill-card.expanded .skill-card-body { display: block; }
+
+.skill-card-body h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  margin: 16px 0 8px;
+}
+.skill-card-body p {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+.skill-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.skill-points li {
+  font-size: 13.5px;
+  color: var(--text-2);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.55;
+}
+.skill-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.concept-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--bg3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.why-matters {
+  background: var(--bg3);
+  border-left: 2px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+.why-matters p {
+  font-size: 13px;
+  color: var(--text-2);
+  font-style: italic;
+}
+
+/* ── CROSS-CUTTING ── */
+.cross-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+}
+.cross-card-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.cross-item h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.cross-item p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+
+/* ── HIDDEN ── */
+.skill-card.hidden { display: none; }
+.layer-section.all-hidden .skills-grid::after {
+  content: 'No skills match your search.';
+  font-size: 13px;
+  color: var(--text-3);
+  grid-column: 1/-1;
+  padding: 20px 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+footer p { font-size: 13px; color: var(--text-3); }
+.footer-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  padding: 4px 10px;
+  border: 1px solid rgba(0,229,195,0.2);
+  border-radius: 20px;
+}
+
+/* ── PROGRESS BAR ── */
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--teal);
+  z-index: 200;
+  transition: width 0.1s;
+  width: 0%;
+}
+
+/* ── LAYER COLOR THEMES ── */
+.l1 .layer-badge { background: var(--purple-bg); color: var(--purple); }
+.l1 .layer-title { color: var(--text); }
+.l1 .skill-card-tag { color: var(--purple); }
+.l1 .skill-card:hover, .l1 .skill-card.expanded { border-color: rgba(123,110,246,0.3); }
+.l1 .why-matters { border-left-color: var(--purple); }
+
+.l2 .layer-badge { background: var(--teal-bg); color: var(--teal-c); }
+.l2 .skill-card-tag { color: var(--teal-c); }
+.l2 .skill-card:hover, .l2 .skill-card.expanded { border-color: rgba(0,205,180,0.3); }
+.l2 .why-matters { border-left-color: var(--teal-c); }
+
+.l3 .layer-badge { background: var(--coral-bg); color: var(--coral); }
+.l3 .skill-card-tag { color: var(--coral); }
+.l3 .skill-card:hover, .l3 .skill-card.expanded { border-color: rgba(240,120,74,0.3); }
+.l3 .why-matters { border-left-color: var(--coral); }
+
+.l4 .layer-badge { background: var(--amber-bg); color: var(--amber); }
+.l4 .skill-card-tag { color: var(--amber); }
+.l4 .skill-card:hover, .l4 .skill-card.expanded { border-color: rgba(232,160,32,0.3); }
+.l4 .why-matters { border-left-color: var(--amber); }
+
+.l5 { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.l5 .layer-badge { background: var(--gray-bg); color: var(--text-2); }
+.l5 .layer-title { color: var(--text); }
+
+/* ── LAYER NAV COLORS ── */
+.lnav-l1 { color: var(--purple); }
+.lnav-l2 { color: var(--teal-c); }
+.lnav-l3 { color: var(--coral); }
+.lnav-l4 { color: var(--amber); }
+.lnav-l5 { color: var(--text-2); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 720px) {
+  .page { grid-template-columns: 1fr; }
+  .layer-nav { display: none; }
+  .cross-card { grid-template-columns: 1fr; }
+  .cross-card-header { grid-column: 1; }
+  .hero h1 { font-size: 32px; }
+  .hero-stats { gap: 20px; }
+  nav { padding: 0 1rem; }
+  #search { width: 140px; }
+  .nav-links { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-brand">
+    <span class="dot"></span>
+    DE Roadmap 2026
+  </div>
+  <ul class="nav-links">
+    <li><a href="#l1">Foundations</a></li>
+    <li><a href="#l2">Storage</a></li>
+    <li><a href="#l3">Pipelines</a></li>
+    <li><a href="#l4">Systems</a></li>
+    <li><a href="#l5">Cost modeling</a></li>
+  </ul>
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="search" type="text" placeholder="Search skills…" autocomplete="off">
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span>&#9679;</span>
+    Vendor-agnostic · 2026 edition
+  </div>
+  <h1>Become a<br><span>Data Engineer</span></h1>
+  <p>The essential, tool-agnostic skills every data engineer needs in 2026 — organized by layer so you know what to learn first and why each skill actually matters.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">4</div>
+      <div class="stat-l">Layers</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-n">13</div>
+      <div class="stat-l">Core skills</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-n">0</div>
+      <div class="stat-l">Vendor lock-in</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN PAGE -->
+<div class="page">
+
+  <!-- STICKY LEFT NAV -->
+  <aside class="layer-nav">
+    <div class="layer-nav-title">Layers</div>
+    <a class="layer-nav-item lnav-l1" href="#l1">
+      <span class="layer-nav-dot"></span>Foundations
+    </a>
+    <a class="layer-nav-item lnav-l2" href="#l2">
+      <span class="layer-nav-dot"></span>Storage &amp; modeling
+    </a>
+    <a class="layer-nav-item lnav-l3" href="#l3">
+      <span class="layer-nav-dot"></span>Pipeline engineering
+    </a>
+    <a class="layer-nav-item lnav-l4" href="#l4">
+      <span class="layer-nav-dot"></span>Quality &amp; systems
+    </a>
+    <a class="layer-nav-item lnav-l5" href="#l5">
+      <span class="layer-nav-dot"></span>Cost modeling
+    </a>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- L1: FOUNDATIONS -->
+    <section class="layer-section l1" id="l1">
+      <div class="layer-header">
+        <div>
+          <div class="layer-badge">Layer 1</div>
+        </div>
+        <div>
+          <div class="layer-title">Foundations</div>
+          <div class="layer-subtitle">Start here. These skills never expire regardless of tooling changes.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="sql query window functions cte execution plan joins aggregation">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Core</div>
+              <div class="skill-card-name">SQL mastery</div>
+              <div class="skill-card-desc">Window functions, CTEs, query plans, and optimization</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Window functions: RANK, DENSE_RANK, LAG, LEAD, PARTITION BY</li>
+              <li>CTEs (Common Table Expressions) and recursive CTEs</li>
+              <li>Reading and interpreting execution plans / EXPLAIN output</li>
+              <li>Join strategies: hash joins vs nested loop vs merge joins</li>
+              <li>Set operations, subqueries, and lateral joins</li>
+              <li>Index design: when indexes help, when they hurt</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">predicate pushdown</span>
+              <span class="concept-tag">cardinality estimation</span>
+              <span class="concept-tag">query optimizer</span>
+              <span class="concept-tag">statistics</span>
+              <span class="concept-tag">EXPLAIN ANALYZE</span>
+            </div>
+            <div class="why-matters">
+              <p>SQL is the one skill tested in every DE interview regardless of stack. The difference between a good and a bad SQL query at 1TB scale is the difference between a $0.50 job and a $500 job.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="python pandas pyarrow data frames batch scripting typing">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Core</div>
+              <div class="skill-card-name">Python for data</div>
+              <div class="skill-card-desc">Not web dev Python — data-specific libraries and patterns</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>pandas and pyarrow for in-memory data manipulation</li>
+              <li>Python typing, dataclasses, and writing maintainable pipeline code</li>
+              <li>Generators and iterators for memory-efficient large-dataset processing</li>
+              <li>Writing idempotent batch functions — pure, testable, side-effect-free</li>
+              <li>Reading/writing Parquet, JSON, and CSV efficiently</li>
+              <li>Basic async patterns for I/O-bound API calls</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">idempotency</span>
+              <span class="concept-tag">memory layout</span>
+              <span class="concept-tag">columnar in-memory</span>
+              <span class="concept-tag">Arrow format</span>
+              <span class="concept-tag">type hints</span>
+            </div>
+            <div class="why-matters">
+              <p>Python is the glue of the data stack. More importantly, data Python (pyarrow, columnar thinking) is a distinct mindset from web Python — learn the difference early.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="bash cli linux shell cron scripting terminal command line">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Core</div>
+              <div class="skill-card-name">CLI &amp; scripting</div>
+              <div class="skill-card-desc">Bash, cron, and system-level fundamentals</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Bash scripting: loops, conditionals, pipes, redirects, trap</li>
+              <li>cron syntax and scheduling patterns</li>
+              <li>File system operations at scale: find, awk, sed, xargs</li>
+              <li>Process management, signals, and exit codes</li>
+              <li>SSH, scp, and remote execution patterns</li>
+              <li>Environment variables and secrets management basics</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">stdin/stdout/stderr</span>
+              <span class="concept-tag">exit codes</span>
+              <span class="concept-tag">signals</span>
+              <span class="concept-tag">cron expressions</span>
+              <span class="concept-tag">pipe</span>
+            </div>
+            <div class="why-matters">
+              <p>Most data infrastructure runs on Linux. Being fluent at the command line makes debugging production issues 10× faster and lets you move between environments without a GUI crutch.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L2: STORAGE & MODELING -->
+    <section class="layer-section l2" id="l2">
+      <div class="layer-header">
+        <div>
+          <div class="layer-badge">Layer 2</div>
+        </div>
+        <div>
+          <div class="layer-title">Data Modeling &amp; Storage Theory</div>
+          <div class="layer-subtitle">How data is shaped, stored, and accessed — concepts that outlast any platform.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="dimensional modeling kimball data vault star schema snowflake facts dimensions">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Modeling</div>
+              <div class="skill-card-name">Dimensional modeling</div>
+              <div class="skill-card-desc">Kimball, Data Vault, schemas, and the tradeoffs between them</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Star schema: fact tables, dimension tables, grain definition</li>
+              <li>Slowly Changing Dimensions (SCD Types 1, 2, 3)</li>
+              <li>Snowflake schema vs star schema tradeoffs</li>
+              <li>Data Vault: hubs, links, satellites — when to use it</li>
+              <li>Normalization vs denormalization for analytical workloads</li>
+              <li>Wide table patterns and their cost implications</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">grain</span>
+              <span class="concept-tag">SCD Type 2</span>
+              <span class="concept-tag">surrogate keys</span>
+              <span class="concept-tag">conformed dimensions</span>
+              <span class="concept-tag">data vault</span>
+            </div>
+            <div class="why-matters">
+              <p>The shape of your data determines how fast queries run and how easy it is to answer new business questions. Bad models cause years of technical debt. Good models survive org changes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="parquet orc avro file format iceberg delta lake columnar row storage compression">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Storage</div>
+              <div class="skill-card-name">File formats</div>
+              <div class="skill-card-desc">Parquet, Avro, ORC, and open table formats</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Why columnar storage (Parquet, ORC) is faster for analytics</li>
+              <li>Row-based formats (Avro, CSV) and when they're the right choice</li>
+              <li>Compression codecs: Snappy vs Zstd vs Gzip and the speed/ratio tradeoff</li>
+              <li>Open table formats: Apache Iceberg and Delta Lake — what they solve</li>
+              <li>Schema evolution: adding columns, changing types, backwards compatibility</li>
+              <li>Row group sizing, page size, and their effect on read performance</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">columnar storage</span>
+              <span class="concept-tag">predicate pushdown</span>
+              <span class="concept-tag">row groups</span>
+              <span class="concept-tag">schema evolution</span>
+              <span class="concept-tag">ACID on lakes</span>
+            </div>
+            <div class="why-matters">
+              <p>Choosing the right file format can turn a $50 query into a $0.50 one. Understanding <em>why</em> columnar is faster (not just that it is) lets you reason about any future format.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="partitioning clustering indexing skew data layout storage optimization">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Storage</div>
+              <div class="skill-card-name">Partitioning &amp; indexing</div>
+              <div class="skill-card-desc">Data layout, clustering, skew, and scan efficiency</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Partition pruning: how engines skip irrelevant partitions</li>
+              <li>Partition key selection: date, region, customer_id — and why it matters</li>
+              <li>Cardinality and partition explosion (too many small partitions)</li>
+              <li>Clustering keys and sort orders within partitions</li>
+              <li>Data skew: what it is, why it's expensive, how to detect and fix it</li>
+              <li>Z-ordering and space-filling curves for multi-dimensional filtering</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">partition pruning</span>
+              <span class="concept-tag">data skew</span>
+              <span class="concept-tag">cardinality</span>
+              <span class="concept-tag">clustering key</span>
+              <span class="concept-tag">z-ordering</span>
+            </div>
+            <div class="why-matters">
+              <p>A well-partitioned table on a date column means daily queries scan one day's data instead of all of it. At 10TB, the difference between good and bad partitioning is hours vs seconds.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L3: PIPELINE ENGINEERING -->
+    <section class="layer-section l3" id="l3">
+      <div class="layer-header">
+        <div>
+          <div class="layer-badge">Layer 3</div>
+        </div>
+        <div>
+          <div class="layer-title">Pipeline Engineering</div>
+          <div class="layer-subtitle">How data moves, transforms, and stays correct at every step.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="batch streaming real time micro-batch latency throughput lambda kappa architecture">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Architecture</div>
+              <div class="skill-card-name">Batch vs streaming</div>
+              <div class="skill-card-desc">Tradeoffs, latency requirements, and when each makes sense</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Batch processing: scheduled runs, bounded datasets, high throughput</li>
+              <li>Stream processing: unbounded data, event time vs processing time</li>
+              <li>Micro-batch as a middle ground and its tradeoffs</li>
+              <li>Watermarks: handling late-arriving data in streams</li>
+              <li>Lambda architecture and why many teams moved away from it</li>
+              <li>Exactly-once semantics: what it means and why it's hard</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">event time</span>
+              <span class="concept-tag">watermarks</span>
+              <span class="concept-tag">exactly-once</span>
+              <span class="concept-tag">at-least-once</span>
+              <span class="concept-tag">windowing</span>
+            </div>
+            <div class="why-matters">
+              <p>Choosing batch vs streaming is not a technology choice — it's a latency and cost tradeoff. Most data doesn't need sub-second freshness, and streaming comes with significant complexity cost.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="orchestration dag airflow workflow idempotency retry dependency scheduling">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Orchestration</div>
+              <div class="skill-card-name">Orchestration patterns</div>
+              <div class="skill-card-desc">DAGs, idempotency, retry logic, and dependency management</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>DAGs (Directed Acyclic Graphs): nodes, edges, and why cycles break things</li>
+              <li>Idempotency: what it means for a task to be safe to re-run</li>
+              <li>Retry strategies: exponential backoff, dead-letter queues</li>
+              <li>Task dependencies: fan-out, fan-in, and upstream failure handling</li>
+              <li>Backfilling: re-running historical periods safely</li>
+              <li>SLA monitoring and alerting patterns</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">idempotency</span>
+              <span class="concept-tag">DAG</span>
+              <span class="concept-tag">backfill</span>
+              <span class="concept-tag">dead letter queue</span>
+              <span class="concept-tag">SLA</span>
+            </div>
+            <div class="why-matters">
+              <p>Idempotency is the single most underrated concept in data engineering. A pipeline that can be safely re-run after failure is the difference between a 3am incident and a non-event.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="cdc change data capture replication incremental load binlog debezium watermark">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Ingestion</div>
+              <div class="skill-card-name">CDC &amp; incremental loads</div>
+              <div class="skill-card-desc">Replication, change capture, and watermark patterns</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Full refresh vs incremental load: when to use each</li>
+              <li>Watermark-based incremental loads using updated_at timestamps</li>
+              <li>Change Data Capture (CDC): reading from database transaction logs</li>
+              <li>Log-based CDC vs query-based polling: tradeoffs and limitations</li>
+              <li>Handling deletes in incremental pipelines</li>
+              <li>Upserts and MERGE operations at destination</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">binlog</span>
+              <span class="concept-tag">WAL</span>
+              <span class="concept-tag">watermark</span>
+              <span class="concept-tag">upsert / MERGE</span>
+              <span class="concept-tag">soft deletes</span>
+            </div>
+            <div class="why-matters">
+              <p>Full table scans at scale are one of the biggest cost drivers in data pipelines. CDC and incremental loads are cost controls as much as they are engineering patterns.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="api rest webhook integration data contract schema registry json">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Integration</div>
+              <div class="skill-card-name">API &amp; integration literacy</div>
+              <div class="skill-card-desc">REST, webhooks, pagination, and rate limiting</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>REST fundamentals: pagination patterns (cursor vs offset), rate limits</li>
+              <li>Webhooks vs polling: push vs pull tradeoffs</li>
+              <li>Authentication patterns: OAuth 2.0, API keys, service accounts</li>
+              <li>Handling API failures: idempotency keys, retry-after headers</li>
+              <li>JSON schema validation at ingestion time</li>
+              <li>GraphQL basics for APIs that expose it</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">cursor pagination</span>
+              <span class="concept-tag">rate limiting</span>
+              <span class="concept-tag">OAuth 2.0</span>
+              <span class="concept-tag">idempotency keys</span>
+              <span class="concept-tag">webhook</span>
+            </div>
+            <div class="why-matters">
+              <p>A large portion of real-world DE work involves ingesting data from APIs. Understanding how APIs behave under failure — and how to handle it — separates robust pipelines from brittle ones.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L4: QUALITY & SYSTEMS -->
+    <section class="layer-section l4" id="l4">
+      <div class="layer-header">
+        <div>
+          <div class="layer-badge">Layer 4</div>
+        </div>
+        <div>
+          <div class="layer-title">Quality &amp; Systems Thinking</div>
+          <div class="layer-subtitle">Making pipelines observable, trustworthy, and resilient at scale.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="data quality testing data contract schema validation lineage observability dbt">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Quality</div>
+              <div class="skill-card-name">Data quality &amp; contracts</div>
+              <div class="skill-card-desc">Testing strategies, contracts, lineage, and observability</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Unit testing for transformation logic: input → expected output</li>
+              <li>Integration testing: end-to-end pipeline run against real or realistic data</li>
+              <li>Data contracts: schema agreements between producer and consumer</li>
+              <li>Schema evolution without breaking downstream consumers</li>
+              <li>Data lineage: tracking where each column came from and what touched it</li>
+              <li>Anomaly detection: row count checks, null rate checks, distribution drift</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">data contract</span>
+              <span class="concept-tag">schema registry</span>
+              <span class="concept-tag">column lineage</span>
+              <span class="concept-tag">null rate</span>
+              <span class="concept-tag">freshness SLA</span>
+            </div>
+            <div class="why-matters">
+              <p>Bad data reaching a dashboard costs more than fixing it in the pipeline. Data contracts make the agreement between teams explicit instead of implicit, and save enormous debugging time.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="distributed systems cap theorem consistency partition tolerance eventual consistency replication">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Systems</div>
+              <div class="skill-card-name">Distributed systems</div>
+              <div class="skill-card-desc">CAP theorem, consistency models, and partition tolerance</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>CAP theorem: consistency, availability, partition tolerance — pick two</li>
+              <li>Eventual consistency vs strong consistency and when each is acceptable</li>
+              <li>Replication lag and its effect on data freshness</li>
+              <li>Distributed transactions and why they're expensive</li>
+              <li>Consensus algorithms conceptually: why Raft and Paxos exist</li>
+              <li>Horizontal vs vertical scaling: when sharding helps and when it hurts</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">CAP theorem</span>
+              <span class="concept-tag">eventual consistency</span>
+              <span class="concept-tag">replication lag</span>
+              <span class="concept-tag">sharding</span>
+              <span class="concept-tag">consensus</span>
+            </div>
+            <div class="why-matters">
+              <p>Every distributed data system you'll ever touch is making tradeoffs you need to understand to debug it. "Why is my replica behind?" is a replication lag question, not a tool question.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="devops git ci cd docker containerization pipeline testing github actions">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">DevOps</div>
+              <div class="skill-card-name">DevOps for data</div>
+              <div class="skill-card-desc">Git, CI/CD for pipelines, and container fundamentals</div>
+            </div>
+            <div class="expand-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Git branching strategies for data pipelines and dbt projects</li>
+              <li>CI/CD pipelines: running data tests on pull requests before merging</li>
+              <li>Docker fundamentals: images, containers, volumes, and networking basics</li>
+              <li>Environment parity: keeping dev/staging/prod consistent</li>
+              <li>Secrets management: never hardcode credentials</li>
+              <li>Infrastructure as code concepts: why config-driven beats click-ops</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">CI/CD</span>
+              <span class="concept-tag">Docker image</span>
+              <span class="concept-tag">environment parity</span>
+              <span class="concept-tag">secrets</span>
+              <span class="concept-tag">IaC</span>
+            </div>
+            <div class="why-matters">
+              <p>Data pipelines are software. They deserve the same engineering rigor as any other software: version control, automated testing, and repeatable deployments. Most data teams that have incidents don't have this.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L5: COST MODELING -->
+    <section class="layer-section l5" id="l5">
+      <div class="layer-header">
+        <div>
+          <div class="layer-badge">Cross-cutting</div>
+        </div>
+        <div>
+          <div class="layer-title">Cost modeling &amp; scale reasoning</div>
+          <div class="layer-subtitle">The mindset that applies across every layer — what makes a pipeline expensive, and how to think about it.</div>
+        </div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-card-header">
+          <div>
+            <div style="font-size:13px;color:var(--text-2);margin-bottom:4px;">Why this is its own category</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:500;">Cost and correctness are orthogonal. A pipeline that reads 100% of data every run and one that reads 10% can produce identical outputs — until the bill arrives.</div>
+          </div>
+        </div>
+        <div class="cross-item">
+          <h3>Compute vs I/O</h3>
+          <p>I/O is almost always the dominant cost in data pipelines, not compute. Most engineers optimize cluster size when they should be optimizing data volume scanned. Understand this axis first.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Data volume amplification</h3>
+          <p>A naive pipeline reads a full table to update 1% of it. At 1TB that's manageable. At 100TB, you're paying for 99TB of wasted reads every run. Incremental loading is a cost control, not just an engineering pattern.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Shuffle cost</h3>
+          <p>In distributed processing, GROUP BY and JOIN require data to move between nodes — a "shuffle." Poor partition keys amplify shuffle dramatically. A join on a low-cardinality column means most data lands on a handful of nodes while others sit idle.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Idle compute</h3>
+          <p>A cluster that processes for 2 hours then waits 4 hours before shutting down is burning money for nothing. Cluster lifecycle management — when things start and terminate — is pure cost engineering with zero correctness impact.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Cost per run vs cost per row</h3>
+          <p>At small scale, cost per run dominates (startup overhead, provisioning). At large scale, cost per row dominates (volume, scan efficiency). Pipelines that were "good enough" at 100GB often break cost models at 10TB — not because they're wrong, but because the cost model flipped.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Three questions before building</h3>
+          <p>1. What percentage of this data actually changes between runs? 2. What columns does this query need — can layout let us skip the rest? 3. What does this cluster do between when data arrives and when it terminates?</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Data Engineering Roadmap 2026 · Vendor-agnostic, built for long-term thinking</p>
+  <span class="footer-tag">13 core skills · 0 vendor lock-in</span>
+</footer>
+
+<script>
+// ── PROGRESS BAR ──
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  prog.style.width = Math.min(pct, 100) + '%';
+}, { passive: true });
+
+// ── EXPAND/COLLAPSE CARDS ──
+document.querySelectorAll('.skill-card').forEach(card => {
+  card.querySelector('.skill-card-header').addEventListener('click', () => {
+    const wasOpen = card.classList.contains('expanded');
+    card.classList.toggle('expanded', !wasOpen);
+  });
+});
+
+// ── SEARCH ──
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  document.querySelectorAll('.skill-card').forEach(card => {
+    const text = (card.dataset.search + ' ' + card.innerText).toLowerCase();
+    card.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+    if (q.length > 0 && text.includes(q)) card.classList.add('expanded');
+    if (q.length === 0) card.classList.remove('expanded');
+  });
+});
+
+// ── ACTIVE LAYER NAV ──
+const sections = document.querySelectorAll('.layer-section');
+const navItems = document.querySelectorAll('.layer-nav-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

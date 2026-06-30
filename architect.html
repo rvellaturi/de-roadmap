@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Architect Roadmap 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D0F14;
+  --bg2: #13161E;
+  --bg3: #1A1E2A;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(0,229,195,0.3);
+  --teal: #00E5C3;
+  --teal-dim: rgba(0,229,195,0.12);
+  --text: #E8EAF0;
+  --text-2: #8B90A0;
+  --text-3: #555A6B;
+  --purple: #7B6EF6;
+  --purple-bg: rgba(123,110,246,0.1);
+  --teal-c: #00CDB4;
+  --teal-bg: rgba(0,205,180,0.1);
+  --coral: #F0784A;
+  --coral-bg: rgba(240,120,74,0.1);
+  --amber: #E8A020;
+  --amber-bg: rgba(232,160,32,0.1);
+  --gray-c: #5A6070;
+  --gray-bg: rgba(90,96,112,0.15);
+  --radius: 10px;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(13,15,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.nav-brand .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ── ROADMAP SWITCHER ── */
+.switcher {
+  display: flex;
+  align-items: center;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+.switcher a {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+.switcher a.active {
+  background: var(--teal-dim);
+  color: var(--teal);
+}
+.switcher a:hover:not(.active) { color: var(--text); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 10px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+#search {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 6px 12px 6px 32px;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.15s, width 0.2s;
+}
+#search:focus { border-color: var(--teal); width: 220px; }
+#search::placeholder { color: var(--text-3); }
+
+/* ── HERO ── */
+.hero {
+  padding: 130px 2rem 80px;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--purple);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding: 5px 12px;
+  border: 1px solid rgba(123,110,246,0.25);
+  border-radius: 20px;
+  background: var(--purple-bg);
+}
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--purple); }
+.hero p {
+  color: var(--text-2);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+.prereq-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 16px 8px 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 36px;
+}
+.prereq-note a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.prereq-note a:hover { text-decoration: underline; }
+.prereq-icon {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--teal-dim);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hero-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-n {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat-l {
+  font-size: 12px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.stat-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* ── LAYOUT ── */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 100px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0 48px;
+  align-items: start;
+}
+
+.layer-nav { position: sticky; top: 80px; padding: 24px 0; }
+.layer-nav-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 16px;
+}
+.layer-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: var(--text-3);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+.layer-nav-item:hover, .layer-nav-item.active { color: var(--text); }
+.layer-nav-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid currentColor;
+  transition: background 0.15s;
+}
+.layer-nav-item.active .layer-nav-dot,
+.layer-nav-item:hover .layer-nav-dot { background: currentColor; }
+
+.content { padding-top: 0; }
+
+.layer-section { margin-bottom: 64px; scroll-margin-top: 80px; }
+.layer-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.layer-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.layer-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.layer-subtitle { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.skill-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.skill-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+.skill-card.expanded { border-color: var(--border-hover); }
+
+.skill-card-header {
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.skill-card-left { flex: 1; }
+.skill-card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.skill-card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.skill-card-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.expand-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg3);
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.2s;
+  color: var(--text-2);
+}
+.skill-card.expanded .expand-icon { transform: rotate(45deg); background: var(--teal-dim); color: var(--teal); }
+
+.skill-card-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.skill-card.expanded .skill-card-body { display: block; }
+.skill-card-body h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  margin: 16px 0 8px;
+}
+.skill-card-body p { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+.skill-points { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.skill-points li {
+  font-size: 13.5px;
+  color: var(--text-2);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.55;
+}
+.skill-points li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.concepts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.concept-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--bg3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.why-matters {
+  background: var(--bg3);
+  border-left: 2px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+.why-matters p { font-size: 13px; color: var(--text-2); font-style: italic; }
+
+/* ── DE OVERLAP NOTE ── */
+.overlap-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg3);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+.overlap-note a { color: var(--teal); text-decoration: none; }
+.overlap-note a:hover { text-decoration: underline; }
+
+.cross-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+}
+.cross-card-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.cross-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.cross-item p { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
+
+.skill-card.hidden { display: none; }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+footer p { font-size: 13px; color: var(--text-3); }
+.footer-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--purple);
+  padding: 4px 10px;
+  border: 1px solid rgba(123,110,246,0.25);
+  border-radius: 20px;
+}
+
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--purple);
+  z-index: 200;
+  transition: width 0.1s;
+  width: 0%;
+}
+
+/* ── LAYER THEMES ── */
+.l1 .layer-badge { background: var(--purple-bg); color: var(--purple); }
+.l1 .skill-card-tag { color: var(--purple); }
+.l1 .skill-card:hover, .l1 .skill-card.expanded { border-color: rgba(123,110,246,0.3); }
+.l1 .why-matters { border-left-color: var(--purple); }
+
+.l2 .layer-badge { background: var(--teal-bg); color: var(--teal-c); }
+.l2 .skill-card-tag { color: var(--teal-c); }
+.l2 .skill-card:hover, .l2 .skill-card.expanded { border-color: rgba(0,205,180,0.3); }
+.l2 .why-matters { border-left-color: var(--teal-c); }
+
+.l3 .layer-badge { background: var(--coral-bg); color: var(--coral); }
+.l3 .skill-card-tag { color: var(--coral); }
+.l3 .skill-card:hover, .l3 .skill-card.expanded { border-color: rgba(240,120,74,0.3); }
+.l3 .why-matters { border-left-color: var(--coral); }
+
+.l4 .layer-badge { background: var(--amber-bg); color: var(--amber); }
+.l4 .skill-card-tag { color: var(--amber); }
+.l4 .skill-card:hover, .l4 .skill-card.expanded { border-color: rgba(232,160,32,0.3); }
+.l4 .why-matters { border-left-color: var(--amber); }
+
+.l5 { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.l5 .layer-badge { background: var(--gray-bg); color: var(--text-2); }
+
+.lnav-l1 { color: var(--purple); }
+.lnav-l2 { color: var(--teal-c); }
+.lnav-l3 { color: var(--coral); }
+.lnav-l4 { color: var(--amber); }
+.lnav-l5 { color: var(--text-2); }
+
+@media (max-width: 720px) {
+  .page { grid-template-columns: 1fr; }
+  .layer-nav { display: none; }
+  .cross-card { grid-template-columns: 1fr; }
+  .cross-card-header { grid-column: 1; }
+  .hero h1 { font-size: 32px; }
+  .hero-stats { gap: 20px; }
+  nav { padding: 0 1rem; gap: 8px; }
+  #search { width: 110px; }
+  .nav-links { display: none; }
+  .switcher a { padding: 6px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    <span class="dot"></span>
+    DE Roadmap 2026
+  </a>
+  <div class="switcher">
+    <a href="index.html">Engineer</a>
+    <a href="architect.html" class="active">Architect</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#l1">Strategy</a></li>
+    <li><a href="#l2">Governance</a></li>
+    <li><a href="#l3">Architecture</a></li>
+    <li><a href="#l4">Leadership</a></li>
+  </ul>
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="search" type="text" placeholder="Search skills…" autocomplete="off">
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span>&#9679;</span>
+    Vendor-agnostic · 2026 edition
+  </div>
+  <h1>Become a<br><span>Data Architect</span></h1>
+  <p>The strategic, organization-level skills that separate a data architect from a data engineer — designing systems, governing data at scale, and making decisions that outlast any single project.</p>
+  <div class="prereq-note">
+    <span class="prereq-icon">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+    </span>
+    Builds on data engineering fundamentals — <a href="index.html">see the DE roadmap →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Layers</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">Core skills</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-n">0</div><div class="stat-l">Vendor lock-in</div></div>
+  </div>
+</section>
+
+<div class="page">
+
+  <aside class="layer-nav">
+    <div class="layer-nav-title">Layers</div>
+    <a class="layer-nav-item lnav-l1" href="#l1"><span class="layer-nav-dot"></span>Strategy &amp; design</a>
+    <a class="layer-nav-item lnav-l2" href="#l2"><span class="layer-nav-dot"></span>Governance &amp; security</a>
+    <a class="layer-nav-item lnav-l3" href="#l3"><span class="layer-nav-dot"></span>Enterprise architecture</a>
+    <a class="layer-nav-item lnav-l4" href="#l4"><span class="layer-nav-dot"></span>Leadership &amp; influence</a>
+    <a class="layer-nav-item lnav-l5" href="#l5"><span class="layer-nav-dot"></span>Tradeoff reasoning</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- L1: STRATEGY & DESIGN -->
+    <section class="layer-section l1" id="l1">
+      <div class="layer-header">
+        <div><div class="layer-badge">Layer 1</div></div>
+        <div>
+          <div class="layer-title">Strategy &amp; System Design</div>
+          <div class="layer-subtitle">Designing for the organization, not just the pipeline.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="reference architecture target state blueprint design patterns medallion lakehouse">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Design</div>
+              <div class="skill-card-name">Reference architecture design</div>
+              <div class="skill-card-desc">Blueprints for how data moves and is structured org-wide</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Medallion architecture (bronze/silver/gold) and when it fits vs doesn't</li>
+              <li>Lakehouse vs warehouse vs lake — the actual architectural tradeoffs, not marketing</li>
+              <li>Designing a target-state architecture from a current-state assessment</li>
+              <li>Domain-oriented architecture and data mesh principles</li>
+              <li>Drawing and communicating architecture diagrams that survive a leadership review</li>
+              <li>Capacity planning for 3-5 year growth, not just current load</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">target-state architecture</span>
+              <span class="concept-tag">data mesh</span>
+              <span class="concept-tag">domain ownership</span>
+              <span class="concept-tag">capacity planning</span>
+            </div>
+            <div class="why-matters">
+              <p>An architect's diagrams become other teams' multi-year roadmaps. Getting the shape wrong here costs far more than a bad query — it costs years of misdirected engineering effort.</p>
+            </div>
+            <div class="overlap-note">Builds on file formats &amp; partitioning fundamentals — <a href="index.html#l2">see DE roadmap →</a></div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="data strategy roadmap business alignment stakeholder requirements gathering">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Strategy</div>
+              <div class="skill-card-name">Data strategy &amp; roadmapping</div>
+              <div class="skill-card-desc">Translating business goals into a multi-year data plan</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Translating business objectives into technical requirements</li>
+              <li>Build vs buy decision frameworks</li>
+              <li>Sequencing a multi-year migration without halting the business</li>
+              <li>Identifying and prioritizing technical debt against new initiatives</li>
+              <li>Writing architecture decision records (ADRs) that hold up under scrutiny later</li>
+              <li>Stakeholder requirements gathering across engineering, analytics, and the business</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">ADR</span>
+              <span class="concept-tag">build vs buy</span>
+              <span class="concept-tag">technical debt prioritization</span>
+              <span class="concept-tag">phased migration</span>
+            </div>
+            <div class="why-matters">
+              <p>The best architecture in the world fails if it doesn't map to what the business actually needs in 18 months. Strategy is the skill that keeps architecture relevant.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="api design contracts interoperability integration patterns enterprise service bus event driven">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Design</div>
+              <div class="skill-card-name">Integration &amp; interoperability patterns</div>
+              <div class="skill-card-desc">How systems connect across the organization</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Event-driven architecture: pub/sub patterns at the org level</li>
+              <li>Designing data contracts as an organizational interface, not just a team agreement</li>
+              <li>API gateway and service mesh concepts for data services</li>
+              <li>Master data management (MDM): single source of truth design</li>
+              <li>Cross-domain data sharing patterns and self-serve data platforms</li>
+              <li>Designing for system boundaries — what owns what, and why it matters</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">MDM</span>
+              <span class="concept-tag">pub/sub</span>
+              <span class="concept-tag">self-serve platform</span>
+              <span class="concept-tag">system boundaries</span>
+            </div>
+            <div class="why-matters">
+              <p>As an organization grows past a handful of teams, undefined system boundaries are the single biggest source of duplicated effort and conflicting "truths" about the same data.</p>
+            </div>
+            <div class="overlap-note">Builds on API &amp; CDC fundamentals — <a href="index.html#l3">see DE roadmap →</a></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L2: GOVERNANCE & SECURITY -->
+    <section class="layer-section l2" id="l2">
+      <div class="layer-header">
+        <div><div class="layer-badge">Layer 2</div></div>
+        <div>
+          <div class="layer-title">Governance &amp; Security</div>
+          <div class="layer-subtitle">Making data trustworthy, compliant, and safe at organizational scale.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="data governance policy stewardship metadata catalog ownership accountability">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Governance</div>
+              <div class="skill-card-name">Data governance frameworks</div>
+              <div class="skill-card-desc">Policy, stewardship, and metadata management at scale</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Data stewardship models: who owns what data, and what "owning" means</li>
+              <li>Metadata management and data catalog design</li>
+              <li>Classification frameworks: public, internal, confidential, restricted</li>
+              <li>Policy enforcement: how governance rules actually get applied technically</li>
+              <li>Data quality SLAs at the organizational (not pipeline) level</li>
+              <li>Governance councils and decision-rights frameworks (RACI for data)</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">data stewardship</span>
+              <span class="concept-tag">data catalog</span>
+              <span class="concept-tag">classification</span>
+              <span class="concept-tag">RACI</span>
+            </div>
+            <div class="why-matters">
+              <p>Without governance, every team's "source of truth" diverges quietly until a leadership meeting where two dashboards disagree. Governance is what prevents that meeting.</p>
+            </div>
+            <div class="overlap-note">Builds on data contracts &amp; lineage — <a href="index.html#l4">see DE roadmap →</a></div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="security access control encryption pii compliance gdpr hipaa privacy">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Security</div>
+              <div class="skill-card-name">Data security architecture</div>
+              <div class="skill-card-desc">Access control, encryption, and privacy-by-design</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Role-based and attribute-based access control (RBAC/ABAC) design</li>
+              <li>Encryption at rest vs in transit, and key management fundamentals</li>
+              <li>PII identification and tokenization/masking strategies</li>
+              <li>Privacy-by-design principles: minimizing data collection and retention</li>
+              <li>Audit logging architecture: who accessed what, when, and why it matters</li>
+              <li>Zero-trust principles applied to data platforms</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">RBAC / ABAC</span>
+              <span class="concept-tag">tokenization</span>
+              <span class="concept-tag">privacy by design</span>
+              <span class="concept-tag">zero-trust</span>
+            </div>
+            <div class="why-matters">
+              <p>Security designed after the fact is always weaker and more expensive than security designed in. An architect who treats it as someone else's job creates the org's biggest future liability.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="compliance regulation gdpr ccpa hipaa sox audit legal data residency">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Compliance</div>
+              <div class="skill-card-name">Regulatory &amp; compliance literacy</div>
+              <div class="skill-card-desc">Designing systems that survive an audit</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>GDPR, CCPA, HIPAA — not the legal text, but the architectural implications</li>
+              <li>Data residency and sovereignty requirements across regions</li>
+              <li>Right-to-be-forgotten implementation patterns in immutable/append-only systems</li>
+              <li>Audit trail requirements and how to design for them from day one</li>
+              <li>Working with legal and compliance teams as a technical translator</li>
+              <li>SOX controls for financial data pipelines, where applicable</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">data residency</span>
+              <span class="concept-tag">right to be forgotten</span>
+              <span class="concept-tag">audit trail</span>
+              <span class="concept-tag">SOX controls</span>
+            </div>
+            <div class="why-matters">
+              <p>Compliance failures aren't engineering bugs — they're architectural ones. Retrofitting GDPR deletion into a system not designed for it is a multi-quarter project that should've been a design decision.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L3: ENTERPRISE ARCHITECTURE -->
+    <section class="layer-section l3" id="l3">
+      <div class="layer-header">
+        <div><div class="layer-badge">Layer 3</div></div>
+        <div>
+          <div class="layer-title">Enterprise Architecture</div>
+          <div class="layer-subtitle">Reasoning about systems, scale, and resilience at the organizational level.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="scalability resilience disaster recovery high availability fault tolerance multi region">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Resilience</div>
+              <div class="skill-card-name">Scalability &amp; resilience planning</div>
+              <div class="skill-card-desc">Designing for failure, growth, and disaster recovery</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>RTO (Recovery Time Objective) and RPO (Recovery Point Objective) definitions and design</li>
+              <li>Multi-region and disaster recovery architecture patterns</li>
+              <li>Designing for graceful degradation, not just uptime</li>
+              <li>Capacity modeling for 10×, 100× growth scenarios</li>
+              <li>Single points of failure identification across the data platform</li>
+              <li>Chaos engineering principles applied to data infrastructure</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">RTO / RPO</span>
+              <span class="concept-tag">graceful degradation</span>
+              <span class="concept-tag">SPOF</span>
+              <span class="concept-tag">chaos engineering</span>
+            </div>
+            <div class="why-matters">
+              <p>Engineers build for today's load. Architects design for the failure mode nobody's thought of yet and the growth curve that breaks current assumptions in 18 months.</p>
+            </div>
+            <div class="overlap-note">Builds on distributed systems &amp; CAP theorem — <a href="index.html#l4">see DE roadmap →</a></div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="platform evaluation vendor agnostic technology selection trade study evaluation criteria">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Evaluation</div>
+              <div class="skill-card-name">Technology evaluation frameworks</div>
+              <div class="skill-card-desc">Choosing platforms based on criteria, not hype</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Building weighted evaluation matrices for platform decisions</li>
+              <li>Total cost of ownership (TCO) modeling beyond list price</li>
+              <li>Vendor lock-in risk assessment and exit strategy planning</li>
+              <li>Proof-of-concept design that actually tests the real bottleneck</li>
+              <li>Open standards vs proprietary tradeoffs at the architecture level</li>
+              <li>Reading benchmark claims critically — what's measured vs what matters to you</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">TCO modeling</span>
+              <span class="concept-tag">vendor lock-in</span>
+              <span class="concept-tag">PoC design</span>
+              <span class="concept-tag">open standards</span>
+            </div>
+            <div class="why-matters">
+              <p>This is the skill that keeps a roadmap vendor-agnostic in spirit even when specific tools get chosen. An architect's job isn't to know every tool — it's to evaluate any tool well.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="enterprise patterns togaf zachman framework documentation diagrams">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Frameworks</div>
+              <div class="skill-card-name">Enterprise architecture frameworks</div>
+              <div class="skill-card-desc">Structured approaches to documenting complex systems</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>TOGAF and Zachman framework concepts — useful structure, not gospel</li>
+              <li>C4 model for diagramming systems at multiple zoom levels</li>
+              <li>Architecture review board processes and how to present to them</li>
+              <li>Documenting "as-is" vs "to-be" states clearly for non-technical stakeholders</li>
+              <li>Maintaining architecture documentation that doesn't rot</li>
+              <li>Building a shared vocabulary across engineering, security, and business teams</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">TOGAF</span>
+              <span class="concept-tag">C4 model</span>
+              <span class="concept-tag">architecture review board</span>
+              <span class="concept-tag">as-is / to-be</span>
+            </div>
+            <div class="why-matters">
+              <p>Frameworks aren't bureaucracy for its own sake — they're how a design survives the architect leaving the room. Documentation discipline is what makes architecture durable.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L4: LEADERSHIP & INFLUENCE -->
+    <section class="layer-section l4" id="l4">
+      <div class="layer-header">
+        <div><div class="layer-badge">Layer 4</div></div>
+        <div>
+          <div class="layer-title">Leadership &amp; Influence</div>
+          <div class="layer-subtitle">Architecture is a communication discipline as much as a technical one.</div>
+        </div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card" data-search="stakeholder communication executive presentation translating technical business">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Communication</div>
+              <div class="skill-card-name">Stakeholder communication</div>
+              <div class="skill-card-desc">Translating technical tradeoffs for non-technical audiences</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Framing technical tradeoffs in terms of cost, risk, and timeline for executives</li>
+              <li>Writing one-page architecture summaries that get read</li>
+              <li>Presenting bad news (delays, debt, risk) without losing credibility</li>
+              <li>Running effective design review meetings</li>
+              <li>Negotiating scope with product and business stakeholders</li>
+              <li>Building trust with engineering teams who'll implement the design</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">executive framing</span>
+              <span class="concept-tag">design review</span>
+              <span class="concept-tag">scope negotiation</span>
+            </div>
+            <div class="why-matters">
+              <p>A brilliant architecture that nobody understands or buys into doesn't get built. This is the skill gap that keeps most strong engineers from becoming effective architects.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-card" data-search="mentorship technical leadership team influence without authority coaching">
+          <div class="skill-card-header">
+            <div class="skill-card-left">
+              <div class="skill-card-tag">Leadership</div>
+              <div class="skill-card-name">Technical leadership &amp; mentorship</div>
+              <div class="skill-card-desc">Influencing engineering teams without direct authority</div>
+            </div>
+            <div class="expand-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+          </div>
+          <div class="skill-card-body">
+            <h4>What to learn</h4>
+            <ul class="skill-points">
+              <li>Influencing without direct reporting authority — architects rarely manage the teams they guide</li>
+              <li>Mentoring engineers toward architectural thinking, not just task completion</li>
+              <li>Setting technical standards that teams actually adopt, not just tolerate</li>
+              <li>Balancing prescriptive guidance with team autonomy</li>
+              <li>Conflict resolution when teams disagree on technical direction</li>
+              <li>Building a culture of documentation and decision transparency</li>
+            </ul>
+            <h4>Key concepts</h4>
+            <div class="concepts">
+              <span class="concept-tag">influence without authority</span>
+              <span class="concept-tag">technical standards</span>
+              <span class="concept-tag">autonomy balance</span>
+            </div>
+            <div class="why-matters">
+              <p>Architects scale themselves through other people's decisions, not their own code. The leverage is entirely in how well you can transfer judgment, not just designs.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- L5: TRADEOFF REASONING -->
+    <section class="layer-section l5" id="l5">
+      <div class="layer-header">
+        <div><div class="layer-badge">Cross-cutting</div></div>
+        <div>
+          <div class="layer-title">Tradeoff reasoning</div>
+          <div class="layer-subtitle">The mindset underneath every layer above — how architects actually make decisions.</div>
+        </div>
+      </div>
+      <div class="cross-card">
+        <div class="cross-card-header">
+          <div>
+            <div style="font-size:13px;color:var(--text-2);margin-bottom:4px;">The core discipline</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:500;">There is no perfect architecture — only the right tradeoffs for this organization, at this time, given these constraints.</div>
+          </div>
+        </div>
+        <div class="cross-item">
+          <h3>Reversible vs irreversible decisions</h3>
+          <p>Some decisions (a table format, a partitioning key) are cheap to change later. Others (a core data model, a primary platform) are expensive to undo. Spend deliberation time proportional to reversibility, not just to apparent importance.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Optimize for the org, not the elegant solution</h3>
+          <p>The technically cleanest architecture that a 5-person team can't operate is worse than a "messier" one they can maintain. Architecture serves the organization's actual capability, not an abstract ideal.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Constraints are information</h3>
+          <p>Budget limits, headcount, existing skill sets, and political reality aren't obstacles to architecture — they're inputs to it. An architect who ignores them designs for a company that doesn't exist.</p>
+        </div>
+        <div class="cross-item">
+          <h3>Write down the "why," not just the "what"</h3>
+          <p>The architecture diagram shows what was decided. The ADR (architecture decision record) shows why — what alternatives were considered and rejected. Six months later, the "why" is what prevents re-litigating settled decisions.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Data Architect Roadmap 2026 · Vendor-agnostic, built for long-term thinking</p>
+  <span class="footer-tag">12 core skills · builds on DE fundamentals</span>
+</footer>
+
+<script>
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  prog.style.width = Math.min(pct, 100) + '%';
+}, { passive: true });
+
+document.querySelectorAll('.skill-card').forEach(card => {
+  card.querySelector('.skill-card-header').addEventListener('click', () => {
+    const wasOpen = card.classList.contains('expanded');
+    card.classList.toggle('expanded', !wasOpen);
+  });
+});
+
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.toLowerCase().trim();
+  document.querySelectorAll('.skill-card').forEach(card => {
+    const text = (card.dataset.search + ' ' + card.innerText).toLowerCase();
+    card.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+    if (q.length > 0 && text.includes(q)) card.classList.add('expanded');
+    if (q.length === 0) card.classList.remove('expanded');
+  });
+});
+
+const sections = document.querySelectorAll('.layer-section');
+const navItems = document.querySelectorAll('.layer-nav-item');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
